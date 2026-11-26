@@ -1,0 +1,38 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand-wordmark">DummyData</a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/" class="nav-link <%= activePage === 'home' ? 'active' : '' %>">Home</a>
+      <a href="/docs" class="nav-link <%= activePage === 'docs' ? 'active' : '' %>">Docs</a>
+      <a href="/about" class="nav-link <%= activePage === 'about' ? 'active' : '' %>">About</a>
+      <a href="/#playground" class="nav-link">Playground</a>
+    </nav>
+
+    <div class="header-action">
+      <a href="/docs" class="btn-primary">Explore Docs</a>
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileNavPanel"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobileNavPanel" class="mobile-nav-panel" aria-label="Mobile navigation">
+    <a href="/" class="nav-link <%= activePage === 'home' ? 'active' : '' %>">Home</a>
+    <a href="/docs" class="nav-link <%= activePage === 'docs' ? 'active' : '' %>">Docs</a>
+    <a href="/about" class="nav-link <%= activePage === 'about' ? 'active' : '' %>">About</a>
+    <a href="/#playground" class="nav-link">Playground</a>
+    <a href="/docs" class="btn-primary" style="margin-top: 4px;">Explore Docs</a>
+  </nav>
+</header>

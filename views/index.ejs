@@ -1,0 +1,222 @@
+<%- include('partials/header', { title, description }) %>
+<%- include('partials/navbar', { activePage: 'home' }) %>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker">Node.js &middot; Express &middot; EJS &middot; MongoDB</div>
+        <h1 class="hero-title">Free realistic JSON data for frontend prototypes.</h1>
+        <p class="hero-lead">
+          Instant REST endpoints for posts, products, users, and recipes with pagination, field projection, search, and full MongoDB CRUD operations out of the box.
+        </p>
+        <div class="hero-actions">
+          <a href="/docs" class="btn-primary">Read Documentation</a>
+          <a href="#playground" class="btn-secondary">Try Live Playground</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/posts/1'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button
+            type="button"
+            class="btn-output"
+            data-endpoint="/api/posts/1"
+            data-target="hero-sample-output"
+            aria-expanded="false"
+          >
+            Show Output
+          </button>
+        </div>
+        <div id="hero-sample-output" class="doc-output-panel">
+          <div class="code-box">
+            <pre>{}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Stats Strip -->
+  <section aria-label="Platform metrics">
+    <div class="container" style="padding: 0;">
+      <div class="stats-strip">
+        <div class="stat-cell">
+          <div class="stat-value tabular-nums"><%= totalRecords %></div>
+          <div class="stat-label">Seeded JSON records</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-value tabular-nums">4</div>
+          <div class="stat-label">Primary resource categories</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-value tabular-nums">30</div>
+          <div class="stat-label">Default items per page</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-value" style="font-size: 1.25rem; padding-top: 6px;"><%= engineLabel %></div>
+          <div class="stat-label">Active storage backend</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick-Start Resource Cards -->
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Quick-Start API Resources</h2>
+        <p class="section-subtitle">
+          Every category supports paginated collection queries, single-document lookup by numeric ID or MongoDB ObjectId, search, and CRUD mutations.
+        </p>
+      </div>
+
+      <div class="resource-grid">
+        <article class="resource-card">
+          <div>
+            <div class="resource-meta tabular-nums">Category 01 &middot; <%= counts.posts %> items</div>
+            <h3>Posts</h3>
+            <p>Editorial articles and social feed entries with tags, view counters, author references, and reaction counts.</p>
+            <div class="endpoint-list">
+              <div class="endpoint-row">
+                <span class="endpoint-path">/api/posts</span>
+                <span class="endpoint-method">GET &middot; POST</span>
+              </div>
+              <div class="endpoint-row">
+                <span class="endpoint-path">/api/posts/:id</span>
+                <span class="endpoint-method">GET &middot; PUT &middot; DELETE</span>
+              </div>
+            </div>
+          </div>
+          <a href="/docs#posts" class="card-link">View Posts Docs &rarr;</a>
+        </article>
+
+        <article class="resource-card">
+          <div>
+            <div class="resource-meta tabular-nums">Category 02 &middot; <%= counts.products %> items</div>
+            <h3>Products</h3>
+            <p>E-commerce catalog items complete with pricing, discount percentages, stock levels, ratings, SKUs, and categories.</p>
+            <div class="endpoint-list">
+              <div class="endpoint-row">
+                <span class="endpoint-path">/api/products</span>
+                <span class="endpoint-method">GET &middot; POST</span>
+              </div>
+              <div class="endpoint-row">
+                <span class="endpoint-path">/api/products/:id</span>
+                <span class="endpoint-method">GET &middot; PUT &middot; DELETE</span>
+              </div>
+            </div>
+          </div>
+          <a href="/docs#products" class="card-link">View Products Docs &rarr;</a>
+        </article>
+
+        <article class="resource-card">
+          <div>
+            <div class="resource-meta tabular-nums">Category 03 &middot; <%= counts.users %> items</div>
+            <h3>Users</h3>
+            <p>Structured user profiles including contact details, roles, company departments, and geographic addresses.</p>
+            <div class="endpoint-list">
+              <div class="endpoint-row">
+                <span class="endpoint-path">/api/users</span>
+                <span class="endpoint-method">GET &middot; POST</span>
+              </div>
+              <div class="endpoint-row">
+                <span class="endpoint-path">/api/users/:id</span>
+                <span class="endpoint-method">GET &middot; PUT &middot; DELETE</span>
+              </div>
+            </div>
+          </div>
+          <a href="/docs#users" class="card-link">View Users Docs &rarr;</a>
+        </article>
+
+        <article class="resource-card">
+          <div>
+            <div class="resource-meta tabular-nums">Category 04 &middot; <%= counts.recipes %> items</div>
+            <h3>Recipes</h3>
+            <p>Culinary dishes with ingredient lists, step-by-step instructions, prep and cook times, calories, and ratings.</p>
+            <div class="endpoint-list">
+              <div class="endpoint-row">
+                <span class="endpoint-path">/api/recipes</span>
+                <span class="endpoint-method">GET &middot; POST</span>
+              </div>
+              <div class="endpoint-row">
+                <span class="endpoint-path">/api/recipes/:id</span>
+                <span class="endpoint-method">GET &middot; PUT &middot; DELETE</span>
+              </div>
+            </div>
+          </div>
+          <a href="/docs#recipes" class="card-link">View Recipes Docs &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive API Playground -->
+  <section id="playground" class="section-block" style="border-bottom: none;">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Live API Explorer</h2>
+        <p class="section-subtitle">
+          Test live GET, POST, PUT, PATCH, and DELETE requests directly against the Express server and inspect the formatted JSON payload.
+        </p>
+      </div>
+
+      <div class="playground-shell">
+        <form id="apiPlaygroundForm" class="playground-toolbar">
+          <select id="pgPreset" class="pg-select" aria-label="Choose preset request">
+            <option value="posts-list">Preset: List Posts (limit=5)</option>
+            <option value="posts-single">Preset: Single Post (#1)</option>
+            <option value="products-list">Preset: List Products (limit=5)</option>
+            <option value="users-list">Preset: List Users (limit=5)</option>
+            <option value="recipes-list">Preset: List Recipes (limit=5)</option>
+            <option value="products-create">Preset: POST New Product</option>
+            <option value="posts-update">Preset: PATCH Post #1</option>
+          </select>
+
+          <select id="pgMethod" class="pg-select" aria-label="HTTP Method">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="PATCH">PATCH</option>
+            <option value="DELETE">DELETE</option>
+          </select>
+
+          <input
+            id="pgEndpoint"
+            type="text"
+            class="pg-input"
+            value="/api/posts?limit=5&skip=0"
+            aria-label="API endpoint path"
+          />
+
+          <button type="submit" class="btn-primary">Send Request</button>
+        </form>
+
+        <div id="pgPayloadWrap" class="pg-payload-wrap" style="display: none;">
+          <label for="pgPayload" class="pg-payload-label">Request JSON Body</label>
+          <textarea id="pgPayload" class="pg-textarea" spellcheck="false"></textarea>
+        </div>
+
+        <div class="pg-response-bar">
+          <span>Status: <strong id="pgStatus">Ready</strong></span>
+          <span class="tabular-nums">Latency: <strong id="pgTime">-</strong></span>
+        </div>
+
+        <div class="code-box pg-output-box">
+          <pre id="pgOutput">{}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

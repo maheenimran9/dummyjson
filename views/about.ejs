@@ -1,0 +1,81 @@
+<%- include('partials/header', { title, description }) %>
+<%- include('partials/navbar', { activePage: 'about' }) %>
+
+<main>
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-kicker">Architecture &amp; Project Overview</div>
+      <h1>Built to power rapid UI development and API testing.</h1>
+      <p>
+        DummyData is a full-stack mock REST API and server-rendered documentation portal inspired by DummyJSON. It exposes predictable JSON endpoints backed by MongoDB and native Express routing without requiring external API tokens.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Request Lifecycle &amp; Architecture</h2>
+        <p class="section-subtitle">
+          Every route separates HTML presentation rendered via EJS from stateless JSON resource handlers.
+        </p>
+      </div>
+
+      <div class="arch-flow">
+        <div class="arch-step">
+          <div class="arch-step-num">01</div>
+          <h4>Client Request</h4>
+          <p>Browser pages, fetch scripts, or Postman send HTTP requests to web routes or <code>/api/*</code> endpoints.</p>
+        </div>
+        <div class="arch-step">
+          <div class="arch-step-num">02</div>
+          <h4>Express Router</h4>
+          <p>Validates pagination query parameters, sanitizes JSON bodies, and verifies integer or ObjectId identifiers.</p>
+        </div>
+        <div class="arch-step">
+          <div class="arch-step-num">03</div>
+          <h4>MongoClient Driver</h4>
+          <p>Executes <code>.find()</code>, <code>.findOne()</code>, <code>.insertOne()</code>, <code>.updateOne()</code>, and <code>.deleteOne()</code> queries safely.</p>
+        </div>
+        <div class="arch-step">
+          <div class="arch-step-num">04</div>
+          <h4>Structured Output</h4>
+          <p>Returns consistent paginated envelopes with <code>total</code>, <code>skip</code>, and <code>limit</code> or renders EJS views.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" style="border-bottom: none;">
+    <div class="container">
+      <div class="about-grid">
+        <article class="info-panel">
+          <h3>Technology Stack</h3>
+          <p>Engineered using modern ES Modules across server routes, database utilities, and server-side templates.</p>
+          <ul>
+            <li><strong>Runtime &amp; Server:</strong> Node.js v22 with Express.js (ES Modules <code>import/export</code>)</li>
+            <li><strong>Database Driver:</strong> Official MongoDB Native Driver (<code>MongoClient</code> &amp; <code>ObjectId</code>) with automatic collection seeding and zero-config in-memory fallback</li>
+            <li><strong>Templating Engine:</strong> EJS (Embedded JavaScript) using shared partials (<code>header.ejs</code>, <code>navbar.ejs</code>, <code>footer.ejs</code>)</li>
+            <li><strong>API Features:</strong> Pagination (<code>limit</code>, <code>skip</code>), field projection (<code>select</code>), sorting, text search, and full CRUD</li>
+          </ul>
+        </article>
+
+        <article class="info-panel">
+          <h3>Developer &amp; Assignment Information</h3>
+          <p>Created as part of the Modern Web Application Development curriculum for Backend Assignment 01.</p>
+          <ul>
+            <li><strong>Developer:</strong> Maheen Imran</li>
+            <li><strong>Program:</strong> Saylani Mass IT Training (WMA Batch-18)</li>
+            <li><strong>Course Module:</strong> Backend Development with Node.js, Express &amp; MongoDB</li>
+            <li><strong>Active Backend Mode:</strong> <%= engineLabel %> (<%= counts.posts + counts.products + counts.users + counts.recipes %> records)</li>
+          </ul>
+          <div style="margin-top: 20px;">
+            <a href="/docs" class="btn-primary">Open API Documentation</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

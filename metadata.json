@@ -1,0 +1,6 @@
+{
+  "name": "DummyData — REST API & Documentation Portal",
+  "description": "Full-stack mock REST data API and server-rendered EJS documentation portal built with Node.js, Express, and MongoDB.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

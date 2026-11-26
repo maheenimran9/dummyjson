@@ -1,0 +1,1064 @@
+<%- include('partials/header', { title, description }) %>
+<%- include('partials/navbar', { activePage: 'docs' }) %>
+
+<div class="container docs-layout">
+  <!-- Sticky Left Navigation Sidebar -->
+  <aside class="docs-sidebar" aria-label="Documentation sections">
+    <div class="docs-nav-group">
+      <div class="docs-nav-title">Getting Started</div>
+      <ul class="docs-nav-list">
+        <li><a href="#intro" class="docs-nav-link">Overview</a></li>
+        <li><a href="#limit-skip" class="docs-nav-link">Limit and skip</a></li>
+        <li><a href="#crud-reference" class="docs-nav-link">CRUD &amp; MongoDB Table</a></li>
+      </ul>
+    </div>
+
+    <div class="docs-nav-group">
+      <div class="docs-nav-title">Posts</div>
+      <ul class="docs-nav-list">
+        <li><a href="#posts-all" class="docs-nav-link">Get all posts</a></li>
+        <li><a href="#posts-single" class="docs-nav-link">Get a single post</a></li>
+        <li><a href="#posts-search" class="docs-nav-link">Search posts</a></li>
+        <li><a href="#posts-add" class="docs-nav-link">Add a post</a></li>
+        <li><a href="#posts-update" class="docs-nav-link">Update a post</a></li>
+        <li><a href="#posts-delete" class="docs-nav-link">Delete a post</a></li>
+      </ul>
+    </div>
+
+    <div class="docs-nav-group">
+      <div class="docs-nav-title">Products</div>
+      <ul class="docs-nav-list">
+        <li><a href="#products-all" class="docs-nav-link">Get all products</a></li>
+        <li><a href="#products-single" class="docs-nav-link">Get a single product</a></li>
+        <li><a href="#products-search" class="docs-nav-link">Search products</a></li>
+        <li><a href="#products-add" class="docs-nav-link">Add a product</a></li>
+        <li><a href="#products-update" class="docs-nav-link">Update a product</a></li>
+        <li><a href="#products-delete" class="docs-nav-link">Delete a product</a></li>
+      </ul>
+    </div>
+
+    <div class="docs-nav-group">
+      <div class="docs-nav-title">Users</div>
+      <ul class="docs-nav-list">
+        <li><a href="#users-all" class="docs-nav-link">Get all users</a></li>
+        <li><a href="#users-single" class="docs-nav-link">Get a single user</a></li>
+        <li><a href="#users-search" class="docs-nav-link">Search users</a></li>
+        <li><a href="#users-add" class="docs-nav-link">Add a user</a></li>
+        <li><a href="#users-update" class="docs-nav-link">Update a user</a></li>
+        <li><a href="#users-delete" class="docs-nav-link">Delete a user</a></li>
+      </ul>
+    </div>
+
+    <div class="docs-nav-group">
+      <div class="docs-nav-title">Recipes</div>
+      <ul class="docs-nav-list">
+        <li><a href="#recipes-all" class="docs-nav-link">Get all recipes</a></li>
+        <li><a href="#recipes-single" class="docs-nav-link">Get a single recipe</a></li>
+        <li><a href="#recipes-search" class="docs-nav-link">Search recipes</a></li>
+        <li><a href="#recipes-add" class="docs-nav-link">Add a recipe</a></li>
+        <li><a href="#recipes-update" class="docs-nav-link">Update a recipe</a></li>
+        <li><a href="#recipes-delete" class="docs-nav-link">Delete a recipe</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main Documentation Content -->
+  <main class="docs-main">
+    <div class="docs-mobile-jump">
+      <label for="docsMobileJump" class="pg-payload-label">Jump to section</label>
+      <select id="docsMobileJump">
+        <option value="#intro">Overview &amp; Pagination</option>
+        <option value="#crud-reference">CRUD &amp; MongoDB Reference Table</option>
+        <option value="#posts">Posts Endpoints</option>
+        <option value="#products">Products Endpoints</option>
+        <option value="#users">Users Endpoints</option>
+        <option value="#recipes">Recipes Endpoints</option>
+      </select>
+    </div>
+
+    <div id="intro" class="docs-page-head">
+      <h1>API Documentation</h1>
+      <p>
+        Use the REST endpoints below with <code>fetch()</code>, Axios, or Postman. Click <strong>Show Output</strong> on any example to execute a live request against this server and inspect the JSON response.
+      </p>
+    </div>
+
+    <!-- Pagination Guide -->
+    <section id="limit-skip" class="doc-endpoint">
+      <h2 class="doc-endpoint-title">
+        Limit and skip
+        <a href="#limit-skip" class="doc-anchor-link" aria-label="Copy link to Limit and skip">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </a>
+      </h2>
+      <p class="doc-endpoint-desc">
+        Pass <code>limit</code> and <code>skip</code> query params to paginate through results, and <code>select</code> to project specific fields. Pass <code>limit=0</code> to retrieve all items.
+      </p>
+      <div class="doc-code-wrap">
+        <div class="code-box">
+          <button type="button" class="copy-code-btn">Copy</button>
+          <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/products?limit=5&amp;skip=10&amp;select=title,price'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+        </div>
+      </div>
+      <div class="doc-output-actions">
+        <button
+          type="button"
+          class="btn-output"
+          data-endpoint="/api/products?limit=5&skip=10&select=title,price"
+          data-target="out-limit-skip"
+          aria-expanded="false"
+        >
+          Show Output
+        </button>
+      </div>
+      <div id="out-limit-skip" class="doc-output-panel">
+        <div class="code-box"><pre>{}</pre></div>
+      </div>
+    </section>
+
+    <!-- CRUD & MongoDB Reference Table (Screenshot 3) -->
+    <section id="crud-reference" class="doc-endpoint">
+      <h2 class="doc-endpoint-title">
+        MongoDB Driver &amp; CRUD Endpoints
+        <a href="#crud-reference" class="doc-anchor-link" aria-label="Copy link to CRUD Endpoints Table">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </a>
+      </h2>
+
+      <div class="crud-table-card">
+        <div class="crud-table-caption">
+          Your server exposes working JSON endpoints accessible by external tools (Postman, Frontend Apps, etc.) across <code>/api/posts</code>, <code>/api/products</code>, <code>/api/users</code>, and <code>/api/recipes</code>:
+        </div>
+        <div class="crud-table-scroll">
+          <table class="crud-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Description</th>
+                <th>Expected Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="crud-method">GET</td>
+                <td><span class="crud-code-chip">/api/products</span></td>
+                <td>Retrieve all documents using <span class="crud-code-chip">.find().toArray()</span></td>
+                <td><span class="crud-code-chip">200 OK</span></td>
+              </tr>
+              <tr>
+                <td class="crud-method">GET</td>
+                <td><span class="crud-code-chip">/api/products/:id</span></td>
+                <td>Retrieve a single document using <span class="crud-code-chip">new ObjectId(id)</span> or numeric <span class="crud-code-chip">id</span></td>
+                <td><span class="crud-code-chip">200 OK</span> or <span class="crud-code-chip">404</span></td>
+              </tr>
+              <tr>
+                <td class="crud-method">POST</td>
+                <td><span class="crud-code-chip">/api/products</span></td>
+                <td>Add a new document using <span class="crud-code-chip">.insertOne()</span></td>
+                <td><span class="crud-code-chip">201 Created</span></td>
+              </tr>
+              <tr>
+                <td class="crud-method">PUT / PATCH</td>
+                <td><span class="crud-code-chip">/api/products/:id</span></td>
+                <td>Update a document using <span class="crud-code-chip">.updateOne()</span></td>
+                <td><span class="crud-code-chip">200 OK</span></td>
+              </tr>
+              <tr>
+                <td class="crud-method">DELETE</td>
+                <td><span class="crud-code-chip">/api/products/:id</span></td>
+                <td>Delete a document using <span class="crud-code-chip">.deleteOne()</span></td>
+                <td><span class="crud-code-chip">200 OK</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="crud-table-note">
+          Note: Handle missing documents and invalid IDs with proper try-catch blocks.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CATEGORY 1: POSTS ===================== -->
+    <div id="posts" class="docs-category-block">
+      <h2 class="docs-category-heading">Posts</h2>
+
+      <!-- Get all posts (matches Screenshot 1 & 2) -->
+      <section id="posts-all" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Get all posts
+          <a href="#posts-all" class="doc-anchor-link" aria-label="Copy link to Get all posts">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          By default you will get 30 items, use <a href="#limit-skip" class="doc-inline-link">Limit and skip</a> to paginate through all items.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/posts'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/posts" data-target="out-posts-all" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-posts-all" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <!-- Get a single post -->
+      <section id="posts-single" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Get a single post
+          <a href="#posts-single" class="doc-anchor-link" aria-label="Copy link to Get a single post">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Retrieve a single post document by numeric <code>id</code> or 24-character MongoDB <code>ObjectId</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/posts/1'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/posts/1" data-target="out-posts-single" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-posts-single" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <!-- Search posts -->
+      <section id="posts-search" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Search posts
+          <a href="#posts-search" class="doc-anchor-link" aria-label="Copy link to Search posts">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Filter posts across titles, body copy, and tags using the <code>q</code> query parameter.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/posts/search?q=history'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/posts/search?q=history" data-target="out-posts-search" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-posts-search" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <!-- Add a post -->
+      <section id="posts-add" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Add a new post
+          <a href="#posts-add" class="doc-anchor-link" aria-label="Copy link to Add a new post">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Insert a new post document via <code>POST</code> using <code>.insertOne()</code> and receive <code>201 Created</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/posts'</span>, {
+  method: <span class="tok-str">'POST'</span>,
+  headers: { <span class="tok-str">'Content-Type'</span>: <span class="tok-str">'application/json'</span> },
+  body: JSON.<span class="tok-fn">stringify</span>({
+    title: <span class="tok-str">'I am in love with someone.'</span>,
+    body: <span class="tok-str">'Created directly via POST /api/posts.'</span>,
+    tags: [<span class="tok-str">'life'</span>, <span class="tok-str">'express'</span>],
+    userId: <span class="tok-num">5</span>
+  })
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button
+            type="button"
+            class="btn-output"
+            data-endpoint="/api/posts"
+            data-method="POST"
+            data-body='{"title":"I am in love with someone.","body":"Created directly via POST /api/posts.","tags":["life","express"],"userId":5}'
+            data-target="out-posts-add"
+            aria-expanded="false"
+          >
+            Show Output
+          </button>
+        </div>
+        <div id="out-posts-add" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <!-- Update a post -->
+      <section id="posts-update" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Update a post
+          <a href="#posts-update" class="doc-anchor-link" aria-label="Copy link to Update a post">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Update fields on an existing post via <code>PUT</code> or <code>PATCH</code> using <code>.updateOne()</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/posts/1'</span>, {
+  method: <span class="tok-str">'PATCH'</span>,
+  headers: { <span class="tok-str">'Content-Type'</span>: <span class="tok-str">'application/json'</span> },
+  body: JSON.<span class="tok-fn">stringify</span>({
+    title: <span class="tok-str">'I think I should shift to the moon'</span>
+  })
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button
+            type="button"
+            class="btn-output"
+            data-endpoint="/api/posts/1"
+            data-method="PATCH"
+            data-body='{"title":"I think I should shift to the moon"}'
+            data-target="out-posts-update"
+            aria-expanded="false"
+          >
+            Show Output
+          </button>
+        </div>
+        <div id="out-posts-update" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <!-- Delete a post -->
+      <section id="posts-delete" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Delete a post
+          <a href="#posts-delete" class="doc-anchor-link" aria-label="Copy link to Delete a post">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Remove a post document via <code>DELETE</code> using <code>.deleteOne()</code> and return the deleted record metadata.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/posts/35'</span>, {
+  method: <span class="tok-str">'DELETE'</span>
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/posts/35" data-method="DELETE" data-target="out-posts-delete" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-posts-delete" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== CATEGORY 2: PRODUCTS ===================== -->
+    <div id="products" class="docs-category-block">
+      <h2 class="docs-category-heading">Products</h2>
+
+      <section id="products-all" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Get all products
+          <a href="#products-all" class="doc-anchor-link" aria-label="Copy link to Get all products">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          By default you will get 30 items, use <a href="#limit-skip" class="doc-inline-link">Limit and skip</a> to paginate through all items.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/products'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/products" data-target="out-products-all" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-products-all" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="products-single" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Get a single product
+          <a href="#products-single" class="doc-anchor-link" aria-label="Copy link to Get a single product">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Fetch a single product by numeric <code>id</code> or MongoDB <code>ObjectId</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/products/1'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/products/1" data-target="out-products-single" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-products-single" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="products-search" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Search products
+          <a href="#products-search" class="doc-anchor-link" aria-label="Copy link to Search products">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Search products by title, description, brand, or category using <code>/api/products/search?q=</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/products/search?q=keyboard'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/products/search?q=keyboard" data-target="out-products-search" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-products-search" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="products-add" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Add a product
+          <a href="#products-add" class="doc-anchor-link" aria-label="Copy link to Add a product">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Create a new product via <code>POST /api/products</code> returning <code>201 Created</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/products'</span>, {
+  method: <span class="tok-str">'POST'</span>,
+  headers: { <span class="tok-str">'Content-Type'</span>: <span class="tok-str">'application/json'</span> },
+  body: JSON.<span class="tok-fn">stringify</span>({
+    title: <span class="tok-str">'BMW Pencil'</span>,
+    category: <span class="tok-str">'office'</span>,
+    price: <span class="tok-num">12.5</span>,
+    stock: <span class="tok-num">40</span>
+  })
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button
+            type="button"
+            class="btn-output"
+            data-endpoint="/api/products"
+            data-method="POST"
+            data-body='{"title":"BMW Pencil","category":"office","price":12.5,"stock":40}'
+            data-target="out-products-add"
+            aria-expanded="false"
+          >
+            Show Output
+          </button>
+        </div>
+        <div id="out-products-add" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="products-update" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Update a product
+          <a href="#products-update" class="doc-anchor-link" aria-label="Copy link to Update a product">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Update product fields via <code>PUT</code> or <code>PATCH</code> on <code>/api/products/:id</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/products/1'</span>, {
+  method: <span class="tok-str">'PUT'</span>,
+  headers: { <span class="tok-str">'Content-Type'</span>: <span class="tok-str">'application/json'</span> },
+  body: JSON.<span class="tok-fn">stringify</span>({
+    title: <span class="tok-str">'iPhone Galaxy +1'</span>,
+    price: <span class="tok-num">899</span>
+  })
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button
+            type="button"
+            class="btn-output"
+            data-endpoint="/api/products/1"
+            data-method="PUT"
+            data-body='{"title":"iPhone Galaxy +1","price":899}'
+            data-target="out-products-update"
+            aria-expanded="false"
+          >
+            Show Output
+          </button>
+        </div>
+        <div id="out-products-update" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="products-delete" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Delete a product
+          <a href="#products-delete" class="doc-anchor-link" aria-label="Copy link to Delete a product">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Delete a product by ID using <code>DELETE /api/products/:id</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/products/32'</span>, {
+  method: <span class="tok-str">'DELETE'</span>
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/products/32" data-method="DELETE" data-target="out-products-delete" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-products-delete" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== CATEGORY 3: USERS ===================== -->
+    <div id="users" class="docs-category-block">
+      <h2 class="docs-category-heading">Users</h2>
+
+      <section id="users-all" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Get all users
+          <a href="#users-all" class="doc-anchor-link" aria-label="Copy link to Get all users">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          By default you will get 30 items, use <a href="#limit-skip" class="doc-inline-link">Limit and skip</a> to paginate through all items.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/users'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/users" data-target="out-users-all" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-users-all" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="users-single" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Get a single user
+          <a href="#users-single" class="doc-anchor-link" aria-label="Copy link to Get a single user">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Retrieve a single user profile by numeric <code>id</code> or MongoDB <code>ObjectId</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/users/1'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/users/1" data-target="out-users-single" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-users-single" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="users-search" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Search users
+          <a href="#users-search" class="doc-anchor-link" aria-label="Copy link to Search users">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Find users by first name, last name, username, or email address.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/users/search?q=Ayesha'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/users/search?q=Ayesha" data-target="out-users-search" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-users-search" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="users-add" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Add a user
+          <a href="#users-add" class="doc-anchor-link" aria-label="Copy link to Add a user">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Create a new user record via <code>POST /api/users</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/users'</span>, {
+  method: <span class="tok-str">'POST'</span>,
+  headers: { <span class="tok-str">'Content-Type'</span>: <span class="tok-str">'application/json'</span> },
+  body: JSON.<span class="tok-fn">stringify</span>({
+    firstName: <span class="tok-str">'Muhammad'</span>,
+    lastName: <span class="tok-str">'Ovi'</span>,
+    age: <span class="tok-num">25</span>,
+    email: <span class="tok-str">'muhammad.ovi@example.com'</span>
+  })
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button
+            type="button"
+            class="btn-output"
+            data-endpoint="/api/users"
+            data-method="POST"
+            data-body='{"firstName":"Muhammad","lastName":"Ovi","age":25,"email":"muhammad.ovi@example.com"}'
+            data-target="out-users-add"
+            aria-expanded="false"
+          >
+            Show Output
+          </button>
+        </div>
+        <div id="out-users-add" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="users-update" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Update a user
+          <a href="#users-update" class="doc-anchor-link" aria-label="Copy link to Update a user">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Update user details via <code>PATCH /api/users/:id</code> or <code>PUT /api/users/:id</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/users/2'</span>, {
+  method: <span class="tok-str">'PATCH'</span>,
+  headers: { <span class="tok-str">'Content-Type'</span>: <span class="tok-str">'application/json'</span> },
+  body: JSON.<span class="tok-fn">stringify</span>({
+    lastName: <span class="tok-str">'Owais'</span>
+  })
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button
+            type="button"
+            class="btn-output"
+            data-endpoint="/api/users/2"
+            data-method="PATCH"
+            data-body='{"lastName":"Owais"}'
+            data-target="out-users-update"
+            aria-expanded="false"
+          >
+            Show Output
+          </button>
+        </div>
+        <div id="out-users-update" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="users-delete" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Delete a user
+          <a href="#users-delete" class="doc-anchor-link" aria-label="Copy link to Delete a user">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Delete a user record by ID using <code>DELETE /api/users/:id</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/users/32'</span>, {
+  method: <span class="tok-str">'DELETE'</span>
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/users/32" data-method="DELETE" data-target="out-users-delete" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-users-delete" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== CATEGORY 4: RECIPES ===================== -->
+    <div id="recipes" class="docs-category-block" style="margin-bottom: 0;">
+      <h2 class="docs-category-heading">Recipes</h2>
+
+      <section id="recipes-all" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Get all recipes
+          <a href="#recipes-all" class="doc-anchor-link" aria-label="Copy link to Get all recipes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          By default you will get 30 items, use <a href="#limit-skip" class="doc-inline-link">Limit and skip</a> to paginate through all items.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/recipes'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/recipes" data-target="out-recipes-all" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-recipes-all" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="recipes-single" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Get a single recipe
+          <a href="#recipes-single" class="doc-anchor-link" aria-label="Copy link to Get a single recipe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Retrieve a single recipe including ingredients, instructions, prep time, and cuisine metadata.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/recipes/1'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/recipes/1" data-target="out-recipes-single" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-recipes-single" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="recipes-search" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Search recipes
+          <a href="#recipes-search" class="doc-anchor-link" aria-label="Copy link to Search recipes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Search recipes by dish name, cuisine, or tags.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/recipes/search?q=Margherita'</span>)
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/recipes/search?q=Margherita" data-target="out-recipes-search" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-recipes-search" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="recipes-add" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Add a recipe
+          <a href="#recipes-add" class="doc-anchor-link" aria-label="Copy link to Add a recipe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Insert a new recipe record via <code>POST /api/recipes</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/recipes'</span>, {
+  method: <span class="tok-str">'POST'</span>,
+  headers: { <span class="tok-str">'Content-Type'</span>: <span class="tok-str">'application/json'</span> },
+  body: JSON.<span class="tok-fn">stringify</span>({
+    name: <span class="tok-str">'Sindhi Biryani'</span>,
+    cuisine: <span class="tok-str">'Pakistani'</span>,
+    prepTimeMinutes: <span class="tok-num">30</span>,
+    cookTimeMinutes: <span class="tok-num">40</span>,
+    servings: <span class="tok-num">6</span>
+  })
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button
+            type="button"
+            class="btn-output"
+            data-endpoint="/api/recipes"
+            data-method="POST"
+            data-body='{"name":"Sindhi Biryani","cuisine":"Pakistani","prepTimeMinutes":30,"cookTimeMinutes":40,"servings":6}'
+            data-target="out-recipes-add"
+            aria-expanded="false"
+          >
+            Show Output
+          </button>
+        </div>
+        <div id="out-recipes-add" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="recipes-update" class="doc-endpoint">
+        <h3 class="doc-endpoint-title">
+          Update a recipe
+          <a href="#recipes-update" class="doc-anchor-link" aria-label="Copy link to Update a recipe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Modify an existing recipe via <code>PATCH /api/recipes/:id</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/recipes/1'</span>, {
+  method: <span class="tok-str">'PATCH'</span>,
+  headers: { <span class="tok-str">'Content-Type'</span>: <span class="tok-str">'application/json'</span> },
+  body: JSON.<span class="tok-fn">stringify</span>({
+    servings: <span class="tok-num">6</span>
+  })
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button
+            type="button"
+            class="btn-output"
+            data-endpoint="/api/recipes/1"
+            data-method="PATCH"
+            data-body='{"servings":6}'
+            data-target="out-recipes-update"
+            aria-expanded="false"
+          >
+            Show Output
+          </button>
+        </div>
+        <div id="out-recipes-update" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+
+      <section id="recipes-delete" class="doc-endpoint" style="margin-bottom: 0;">
+        <h3 class="doc-endpoint-title">
+          Delete a recipe
+          <a href="#recipes-delete" class="doc-anchor-link" aria-label="Copy link to Delete a recipe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </a>
+        </h3>
+        <p class="doc-endpoint-desc">
+          Remove a recipe document via <code>DELETE /api/recipes/:id</code>.
+        </p>
+        <div class="doc-code-wrap">
+          <div class="code-box">
+            <button type="button" class="copy-code-btn">Copy</button>
+            <pre><span class="tok-fn">fetch</span>(<span class="tok-str">'<%= baseUrl %>/api/recipes/32'</span>, {
+  method: <span class="tok-str">'DELETE'</span>
+})
+.<span class="tok-fn">then</span>(res <span class="tok-kw">=&gt;</span> res.<span class="tok-fn">json</span>())
+.<span class="tok-fn">then</span>(console.log);</pre>
+          </div>
+        </div>
+        <div class="doc-output-actions">
+          <button type="button" class="btn-output" data-endpoint="/api/recipes/32" data-method="DELETE" data-target="out-recipes-delete" aria-expanded="false">Show Output</button>
+        </div>
+        <div id="out-recipes-delete" class="doc-output-panel">
+          <div class="code-box"><pre>{}</pre></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<%- include('partials/footer') %>
